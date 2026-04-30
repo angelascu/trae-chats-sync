@@ -1,0 +1,80 @@
+{
+  "name": "trae-chats-sync",
+  "displayName": "Trae Chats Sync",
+  "description": "Auto-sync Trae AI chat history to your current workspace directory. Watches for changes and saves conversations as Markdown files.",
+  "version": "0.1.0",
+  "publisher": "AngelChen",
+  "icon": "images/icon.png",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.93.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "traechat-sync.syncNow",
+        "title": "Sync Trae Chats Now",
+        "category": "TraeChat Sync"
+      },
+      {
+        "command": "traechat-sync.toggleAutoSync",
+        "title": "Toggle Auto-Sync",
+        "category": "TraeChat Sync"
+      },
+      {
+        "command": "traechat-sync.openSyncFolder",
+        "title": "Open Sync Folder",
+        "category": "TraeChat Sync"
+      }
+    ],
+    "configuration": {
+      "title": "Trae Chats Sync",
+      "properties": {
+        "traechat-sync.syncFolderName": {
+          "type": "string",
+          "default": ".trae-chats",
+          "description": "Folder name in workspace for synced chat files"
+        },
+        "traechat-sync.pollInterval": {
+          "type": "number",
+          "default": 30000,
+          "description": "Polling interval in milliseconds to check for chat changes (min: 10000)"
+        },
+        "traechat-sync.autoSync": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable automatic sync on file changes"
+        },
+        "traechat-sync.includeMetadata": {
+          "type": "boolean",
+          "default": true,
+          "description": "Include session metadata (ID, timestamps) in exported Markdown"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src"
+  },
+  "devDependencies": {
+    "@types/node": "20.x",
+    "@types/vscode": "^1.93.0",
+    "@typescript-eslint/eslint-plugin": "^8.10.0",
+    "@typescript-eslint/parser": "^8.7.0",
+    "eslint": "^9.13.0",
+    "typescript": "^5.6.3"
+  },
+  "dependencies": {
+    "sql.js": "^1.9.0"
+  }
+}
